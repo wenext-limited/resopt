@@ -204,10 +204,14 @@ pub fn inventory_with_options(
         }
         .to_string();
         let android = crate::android::classify(&relative);
-        let conversion_exclusion = if relative.components().any(|p| {
-            Path::new(p.as_os_str())
-                .extension()
-                .is_some_and(|e| e == "appiconset")
+        // Icon Composer `.icon` bundles name their layers in `icon.json`, so a
+        // renamed or re-encoded layer breaks the app icon like an AppIcon set.
+        let conversion_exclusion = if relative.parent().is_some_and(|parent| {
+            parent.components().any(|p| {
+                Path::new(p.as_os_str())
+                    .extension()
+                    .is_some_and(|e| e == "appiconset" || e == "icon")
+            })
         }) {
             Some("app_icon".into())
         } else {

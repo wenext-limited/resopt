@@ -1668,9 +1668,9 @@ dependencies = [
 
 [[package]]
 name = "xcassets"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75298e0cb65ce3b575d2975cd6e07303cb7f274f32287770294eb49a852288cb"
+checksum = "2759fe3ed18bd74a6890c3700d764ef98ad34788eed08acd9e07c865435ccafb"
 dependencies = [
  "serde",
  "serde_json",

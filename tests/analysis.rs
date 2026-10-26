@@ -103,6 +103,33 @@ fn inventory_includes_loose_catalog_data_and_unknown_resources() {
 }
 
 #[test]
+fn icon_composer_layers_are_excluded_like_app_icons() {
+    let root = tempfile::tempdir().unwrap();
+    write(
+        root.path(),
+        "App/AppIcon.icon/icon.json",
+        br#"{"groups":[{"layers":[{"image-name":"front.png","name":"front"}]}]}"#,
+    );
+    write(root.path(), "App/AppIcon.icon/Assets/front.png", &png(255));
+    write(root.path(), "App/Resources/banner.png", &png(255));
+    let report = inventory(root.path()).unwrap();
+    let layer = report
+        .assets
+        .iter()
+        .find(|a| a.path.ends_with("front.png"))
+        .unwrap();
+    assert_eq!(layer.conversion_exclusion.as_deref(), Some("app_icon"));
+    assert_eq!(layer.support, "excluded");
+    let banner = report
+        .assets
+        .iter()
+        .find(|a| a.path.ends_with("banner.png"))
+        .unwrap();
+    assert_eq!(banner.conversion_exclusion, None);
+    assert!(report.assets.iter().all(|a| !a.path.ends_with("icon.json")));
+}
+
+#[test]
 fn format_is_detected_from_bytes_even_with_wrong_extension() {
     let root = tempfile::tempdir().unwrap();
     write(root.path(), "opaque.heic", &png(255));
