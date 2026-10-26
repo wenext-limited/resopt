@@ -1,9 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 · 2026-10-27
 
 ### Added
 - **Localization review.** `.xcstrings`, `.strings`, `.stringsdict` and Android `values*/*.xml` string files are read with langcodec 0.14.1 and grouped into tables across `.lproj` and `values-*` folders. Each table shows per-language coverage (translated, missing, empty, needs review, extra keys), Xcode stale keys, and issues against the source language: argument type mismatches such as `%d` versus `%@`, missing or added arguments, and empty values. A **Translations** view lists localization files ranked by issues. Inspection only; nothing is written. [Details](docs/localization.md).
+
+### Changed
+- **Icon Composer app icons are protected.** Layers inside Xcode 26 `.icon` bundles are inspected but never converted or renamed, exactly like AppIcon sets: `icon.json` refers to them by name, so a rewrite would break the app icon. Catalogs are parsed with xcassets 0.4, which understands `.icon` bundles inside asset catalogs, so they are no longer reported as unsupported catalog nodes.
+- SVGA handling uses svga 0.1.4.
 
 ## 0.8.0 · 2026-09-23
 

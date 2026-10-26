@@ -6,7 +6,7 @@ resopt scans Xcode, Swift package, Android and plain resource directories. It fi
 
 Your files never leave your computer. Analysis never modifies your project.
 
-**New in [v0.8.0](https://github.com/wenext-limited/resopt/releases/tag/v0.8.0):** scored similarity groups, ZIP browsing and lossless embedded-PNG optimization, and VAP/PAG/TCMP4 playback. [Release notes](CHANGELOG.md#080--2026-09-23).
+**New in [v0.9.0](https://github.com/wenext-limited/resopt/releases/tag/v0.9.0):** localization review (translation coverage and placeholder checks for `.xcstrings`, `.strings`, `.stringsdict` and Android string resources) and protected Icon Composer `.icon` app icons. [Release notes](CHANGELOG.md#090--2026-10-27).
 
 ## Resource support
 
@@ -184,7 +184,7 @@ A browser-only edition (static site, WebAssembly) optimizes individual PNG files
 - Lossy PNG uses at most 256 palette colours without dithering. Images with soft transparency usually exceed the default Alpha tolerance and are offered as warnings rather than recommendations; raise `--max-alpha-error` if that trade-off is acceptable for your artwork.
 - HEIC candidates are always lossy: Apple's encoder has no lossless mode (at quality 100, 2–17% of samples still change), so resopt does not offer a "lossless HEIC". It offers quality 100 as a clearly labelled *near-lossless* candidate instead.
 - Existing HEIC files are not rewritten losslessly. Measured on 692 real app HEIC files, removable metadata (Exif, XMP) was 0.15% of their bytes and none contained a thumbnail, which does not justify rewriting the container.
-- App icons, sliced (resizable) catalog images and animated images are inspected but never converted. Animated images are never flattened.
+- App icons (AppIcon sets and Icon Composer `.icon` bundles), sliced (resizable) catalog images and animated images are inspected but never converted. Animated images are never flattened.
 - WebP is not offered for asset-catalog renditions.
 - Reference migration covers statically resolvable references. Names built at runtime, third-party decoders and references outside the scanned directory need your review; ambiguous references block the change instead of guessing.
 - SVGA 1.x (zip) files, and SVGA files containing audio or unknown fields, are reported as unsupported rather than rewritten (they are still previewed). SVGA playback draws bitmaps, shapes, clip paths and mattes; dynamic text/images set by app code at runtime and JPEG-encoded embedded images are not drawn.
